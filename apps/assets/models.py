@@ -17,6 +17,16 @@ class AssetStatus(enum.Enum):
         return [(item.value, item.name) for item in cls]
 
 
+# Категории имущества в авиации (римские цифры I–V)
+ASSET_CATEGORY_CHOICES = [
+    ("I", "Новое и исправное имущество, которое не было в эксплуатации"),
+    ("II", "Исправное имущество, которое находится или было в эксплуатации"),
+    ("III", "Неисправное имущество, подлежит ремонту силами эксплуатирующего подразделения"),
+    ("IV", "Неисправное имущество, подлежит ремонту в ремонтных организациях"),
+    ("V", "Неисправное и неремонтопригодное имущество, подлежит списанию"),
+]
+
+
 class Asset(BaseModel):
     """Авиационно-техническое имущество."""
 
@@ -39,6 +49,13 @@ class Asset(BaseModel):
         default=AssetStatus.IN_USE.value,
         db_index=True,
         verbose_name="Статус",
+    )
+    category = models.CharField(
+        max_length=5,
+        choices=ASSET_CATEGORY_CHOICES,
+        default="I",
+        db_index=True,
+        verbose_name="Категория",
     )
     resource_percent = models.DecimalField(
         max_digits=5,

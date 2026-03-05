@@ -6,18 +6,15 @@ import CloseIcon from '@mui/icons-material/Close'
 export interface AssetSearchBarProps {
   value: string
   onChange: (value: string) => void
-  onFocusMatch?: (match: { groupId: string; unitId: string } | null) => void
   placeholder?: string
-  'data-testid'?: string
 }
 
-const PLACEHOLDER = 'Поиск по наименованию, номенклатурному номеру или зав. №'
+const PLACEHOLDER = 'Поиск по наименованию, номенклатурному или заводскому номеру'
 
 export function AssetSearchBar({
   value,
   onChange,
   placeholder = PLACEHOLDER,
-  'data-testid': dataTestId,
 }: AssetSearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -26,18 +23,9 @@ export function AssetSearchBar({
     inputRef.current?.focus()
   }, [onChange])
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        handleClear()
-      }
-    },
-    [handleClear]
-  )
-
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClear()
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault()
         inputRef.current?.focus()
@@ -45,32 +33,25 @@ export function AssetSearchBar({
     }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [])
+  }, [handleClear])
 
   return (
     <TextField
       inputRef={inputRef}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      onKeyDown={handleKeyDown}
+      onKeyDown={(e) => e.key === 'Escape' && handleClear()}
       placeholder={placeholder}
       size="small"
       fullWidth
-      data-testid={dataTestId}
       sx={{
-        maxWidth: 520,
-        minWidth: { xs: '100%', sm: 280 },
-        width: { xs: '100%', sm: 420 },
+        width: 640,
+        maxWidth: '100%',
         '& .MuiOutlinedInput-root': {
           borderRadius: 2,
           bgcolor: 'background.paper',
           transition: 'box-shadow 200ms, border-color 200ms',
-          '&.Mui-focused': {
-            boxShadow: '0 0 0 2px rgba(77, 166, 255, 0.35)',
-          },
-          '& fieldset': {
-            transition: 'border-color 200ms',
-          },
+          '&.Mui-focused': { boxShadow: '0 0 0 2px rgba(77, 166, 255, 0.35)' },
         },
       }}
       InputProps={{
@@ -81,12 +62,7 @@ export function AssetSearchBar({
         ),
         endAdornment: value ? (
           <InputAdornment position="end">
-            <IconButton
-              size="small"
-              onClick={handleClear}
-              aria-label="Очистить поиск"
-              sx={{ transition: 'color 200ms' }}
-            >
+            <IconButton size="small" onClick={handleClear} aria-label="Очистить">
               <CloseIcon fontSize="small" />
             </IconButton>
           </InputAdornment>
