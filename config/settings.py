@@ -1,9 +1,13 @@
 import os
+from datetime import timedelta
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
+# libpq/psycopg2 on Windows can mis-decode connection strings; psycopg3 + UTF-8 env helps.
+os.environ.setdefault("PGCLIENTENCODING", "UTF8")
+
+load_dotenv(encoding="utf-8")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -22,12 +26,15 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "corsheaders",
     "django_filters",
-    "apps.core",
-    "apps.departments",
-    "apps.users",
-    "apps.assets",
-    "apps.operations",
-    "apps.audit",
+    "django_ltree",
+    "apps.rbac",
+    "apps.orgunit",
+    "apps.warehouse",
+    "apps.person",
+    "apps.nomenclature",
+    "apps.asset",
+    "apps.document",
+    "apps.operation",
 ]
 
 MIDDLEWARE = [
@@ -68,10 +75,13 @@ DATABASES = {
         "PASSWORD": os.getenv("DB_PASSWORD", "gis_ati_secret"),
         "HOST": os.getenv("DB_HOST", "localhost"),
         "PORT": os.getenv("DB_PORT", "5432"),
+        "OPTIONS": {
+            "client_encoding": "UTF8",
+        },
     }
 }
 
-AUTH_USER_MODEL = "users.User"
+AUTH_USER_MODEL = "rbac.User"
 
 LANGUAGE_CODE = "ru-ru"
 TIME_ZONE = "Europe/Moscow"
@@ -92,6 +102,31 @@ REST_FRAMEWORK = {
     "DEFAULT_FILTER_BACKENDS": ("django_filters.rest_framework.DjangoFilterBackend",),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    # Только JSON: иначе при широком Accept клиент мог получить HTML (Browsable API) вместо { access, refresh }.
+    "DEFAULT_RENDERER_CLASSES": (
+        "rest_framework.renderers.JSONRenderer",
+    ),
 }
 
-CORS_ALLOWED_ORIGINS = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+CORS_ALLOWED_ORIGINS = [
+    x.strip()
+    for x in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,http://127.0.0.1:3000",
+    ).split(",")
+    if x.strip()
+]
+
+# djangorestframework-simplejwt
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=int(os.getenv("JWT_ACCESS_MINUTES", "60"))),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=int(os.getenv("JWT_REFRESH_DAYS", "7"))),
+    "ROTATE_REFRESH_TOKENS": False,
+    "BLACKLIST_AFTER_ROTATION": False,
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+    # Иначе last_login в users не обновляется при POST /api/token/ (не session login()).
+    "UPDATE_LAST_LOGIN": True,
+}

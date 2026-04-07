@@ -1,12 +1,17 @@
 from django.db import models
+from django.utils import timezone
 
 
-class BaseModel(models.Model):
-    """Базовая модель с soft delete и временными метками."""
-
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-    is_deleted = models.BooleanField(default=False, db_index=True)
+class SoftDeleteModel(models.Model):
+    is_deleted = models.BooleanField(default=False)
+    deleted_at = models.DateTimeField(null=True, blank=True)
+    deleted_by = models.BigIntegerField(null=True, blank=True)
 
     class Meta:
         abstract = True
+
+    def soft_delete(self, user_id=None):
+        self.is_deleted = True
+        self.deleted_at = timezone.now()
+        self.deleted_by = user_id
+        self.save()

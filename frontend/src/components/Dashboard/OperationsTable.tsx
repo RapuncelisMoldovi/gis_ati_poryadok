@@ -41,7 +41,7 @@ export function OperationsTable({ operations, loading }: OperationsTableProps) {
                 <TableCell sx={{ fontWeight: 600 }}>Дата</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>Тип операции</TableCell>
                 <TableCell sx={{ fontWeight: 600 }}>Имущество</TableCell>
-                <TableCell sx={{ fontWeight: 600 }}>Подразделение</TableCell>
+                <TableCell sx={{ fontWeight: 600 }}>Оргподразделение</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -79,7 +79,7 @@ export function OperationsTable({ operations, loading }: OperationsTableProps) {
                         </Typography>
                       )}
                     </TableCell>
-                    <TableCell>{op.departmentName}</TableCell>
+                    <TableCell>{op.orgUnitName}</TableCell>
                   </TableRow>
                 ))
               )}

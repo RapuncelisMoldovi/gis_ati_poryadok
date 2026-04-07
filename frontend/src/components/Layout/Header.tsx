@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   Box,
   Typography,
@@ -10,12 +11,20 @@ import {
 } from '@mui/material'
 import { NotificationsOutlined, HelpOutline, ExpandMore } from '@mui/icons-material'
 import { useTheme } from '@mui/material/styles'
+import { clearStoredTokens } from '../../api/auth'
 
 const HEADER_HEIGHT = 64
 
 export function Header() {
   const theme = useTheme()
+  const navigate = useNavigate()
   const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null)
+
+  const handleLogout = () => {
+    setUserAnchor(null)
+    clearStoredTokens()
+    navigate('/login', { replace: true })
+  }
 
   return (
     <Box
@@ -60,9 +69,9 @@ export function Header() {
             fontSize: 14,
           }}
         >
-          ИП
+          Ад
         </Avatar>
-        Иван Петров
+        Администратор
       </Button>
       <Menu
         anchorEl={userAnchor}
@@ -72,7 +81,7 @@ export function Header() {
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       >
         <MenuItem onClick={() => setUserAnchor(null)}>Профиль</MenuItem>
-        <MenuItem onClick={() => setUserAnchor(null)}>Выход</MenuItem>
+        <MenuItem onClick={handleLogout}>Выход</MenuItem>
       </Menu>
     </Box>
   )

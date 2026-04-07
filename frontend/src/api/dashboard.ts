@@ -30,7 +30,7 @@ export interface LastOperation {
   typeLabel: string
   assetName: string
   assetInventoryNumber: string
-  departmentName: string
+  orgUnitName: string
 }
 
 export async function fetchDashboardKpi(): Promise<DashboardKpi> {
@@ -76,7 +76,7 @@ export async function fetchLastOperations(_limit = 10): Promise<LastOperation[]>
       typeLabel: 'Передача',
       assetName: 'Двигатель ТРД',
       assetInventoryNumber: 'АТИ-001234',
-      departmentName: 'Цех №1',
+      orgUnitName: 'Цех №1',
     },
     {
       id: 2,
@@ -85,7 +85,7 @@ export async function fetchLastOperations(_limit = 10): Promise<LastOperation[]>
       typeLabel: 'Ремонт',
       assetName: 'Шасси комплект',
       assetInventoryNumber: 'АТИ-005678',
-      departmentName: 'Ремонтная зона',
+      orgUnitName: 'Ремонтная зона',
     },
     {
       id: 3,
@@ -94,7 +94,7 @@ export async function fetchLastOperations(_limit = 10): Promise<LastOperation[]>
       typeLabel: 'Списание',
       assetName: 'Блок управления',
       assetInventoryNumber: 'АТИ-009012',
-      departmentName: 'Склад списанного',
+      orgUnitName: 'Склад списанного',
     },
     {
       id: 4,
@@ -103,7 +103,7 @@ export async function fetchLastOperations(_limit = 10): Promise<LastOperation[]>
       typeLabel: 'Передача',
       assetName: 'Турбина',
       assetInventoryNumber: 'АТИ-003456',
-      departmentName: 'Цех №2',
+      orgUnitName: 'Цех №2',
     },
     {
       id: 5,
@@ -112,7 +112,7 @@ export async function fetchLastOperations(_limit = 10): Promise<LastOperation[]>
       typeLabel: 'Инвентаризация',
       assetName: 'Двигатель ТРД',
       assetInventoryNumber: 'АТИ-001234',
-      departmentName: 'Цех №1',
+      orgUnitName: 'Цех №1',
     },
   ]
 }

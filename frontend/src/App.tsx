@@ -1,10 +1,13 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { RequireAuth } from './components/RequireAuth'
+import { Login } from './pages/Login'
+import { ForgotPassword } from './pages/ForgotPassword'
 import { Dashboard } from './pages/Dashboard'
 import { Assets } from './pages/Assets'
 import { OperationsRegistry } from './pages/OperationsRegistry'
 import { OperationsExecute } from './pages/OperationsExecute'
-import { Departments } from './pages/Departments'
+import { OrgUnit } from './pages/OrgUnit'
 import { OrdersRegistry } from './pages/OrdersRegistry'
 import { OrdersCreate } from './pages/OrdersCreate'
 import { OrdersRegister } from './pages/OrdersRegister'
@@ -16,7 +19,16 @@ import { Admin } from './pages/Admin'
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Layout />}>
+      <Route path="/login" element={<Login />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route
+        path="/"
+        element={
+          <RequireAuth>
+            <Layout />
+          </RequireAuth>
+        }
+      >
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
         <Route path="assets" element={<Assets />} />
@@ -35,7 +47,7 @@ function App() {
           <Route index element={<Navigate to="/reports/request" replace />} />
           <Route path="request" element={<ReportRequest />} />
         </Route>
-        <Route path="departments" element={<Departments />} />
+        <Route path="org-units" element={<OrgUnit />} />
         <Route path="handbooks">
           <Route index element={<Navigate to="/handbooks/nomenclature" replace />} />
           <Route path="nomenclature" element={<Nomenclature />} />

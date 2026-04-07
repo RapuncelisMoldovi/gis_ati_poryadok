@@ -7,7 +7,6 @@ import {
   Assignment as OrdersIcon,
   SwapHoriz as OperationsIcon,
   Assessment as ReportsIcon,
-  Business as DepartmentsIcon,
   MenuBook as HandbooksIcon,
   AdminPanelSettings as AdminIcon,
   Check as CheckIcon,
@@ -44,10 +43,6 @@ const operationsSubItems = [
 
 const reportsSubItems = [
   { path: '/reports/request', label: 'Отчет-заявка', icon: <ReportRequestIcon /> },
-]
-
-const menuItemsAfterReports = [
-  { path: '/departments', label: 'Подразделения', icon: <DepartmentsIcon /> },
 ]
 
 const handbooksSubItems = [
@@ -309,37 +304,6 @@ export function Sidebar() {
             })}
           </List>
         </Collapse>
-
-        {menuItemsAfterReports.map(({ path, label, icon }) => {
-          const isSelected = location.pathname === path
-          return (
-            <ListItemButton
-              key={path}
-              selected={isSelected}
-              onClick={() => navigate(path)}
-              sx={{
-                borderRadius: 2,
-                mb: 0.5,
-                bgcolor: isSelected ? 'primary.main' : 'transparent',
-                color: isSelected ? 'primary.contrastText' : 'text.primary',
-                '&:hover': {
-                  bgcolor: isSelected ? 'primary.dark' : 'action.hover',
-                },
-                '&.Mui-selected': {
-                  bgcolor: 'primary.main',
-                  color: 'primary.contrastText',
-                  '& .MuiListItemIcon-root': { color: 'inherit' },
-                  '&:hover': { bgcolor: 'primary.dark' },
-                },
-              }}
-            >
-              <ListItemIcon sx={{ minWidth: 40, color: 'inherit' }}>
-                {isSelected ? <CheckIcon fontSize="small" /> : icon}
-              </ListItemIcon>
-              <ListItemText primary={label} primaryTypographyProps={{ fontWeight: 500 }} />
-            </ListItemButton>
-          )
-        })}
 
         {/* Справочники — раскрывающийся блок */}
         <ListItemButton

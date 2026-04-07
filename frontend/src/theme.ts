@@ -63,6 +63,14 @@ export const theme = createTheme({
     h6: { fontWeight: 600, color: palette.primary.dark },
   },
   components: {
+    MuiCssBaseline: {
+      styleOverrides: {
+        /* Иначе при открытии Dialog body { overflow: hidden } убирает скроллбар и контент «прыгает». */
+        html: {
+          scrollbarGutter: 'stable',
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
