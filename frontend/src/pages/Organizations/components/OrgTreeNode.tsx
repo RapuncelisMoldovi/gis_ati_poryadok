@@ -16,9 +16,10 @@ interface OrgTreeNodeProps {
   node: OrgTreeNodeItem
   level: number
   selectedId: string
+  selectedKind: 'org' | 'warehouse'
   expandedIds: Set<string>
   onToggleExpand: (id: string) => void
-  onSelect: (id: string) => void
+  onSelect: (node: OrgTreeNodeItem) => void
   onAddChild: (parentOrgId: string) => void
   onRequestDelete: (node: OrgTreeNodeItem) => void
   onRequestEdit: (node: OrgTreeNodeItem) => void
@@ -36,6 +37,7 @@ export function OrgTreeNode({
   node,
   level,
   selectedId,
+  selectedKind,
   expandedIds,
   onToggleExpand,
   onSelect,
@@ -46,7 +48,8 @@ export function OrgTreeNode({
   const [moreAnchor, setMoreAnchor] = useState<null | HTMLElement>(null)
   const hasChildren = node.children.length > 0
   const isExpanded = expandedIds.has(node.id)
-  const isSelected = selectedId === node.id
+  const isSelected =
+    selectedId === node.id && selectedKind === (node.nodeKind === 'warehouse' ? 'warehouse' : 'org')
   const isWarehouseNode = node.nodeKind === 'warehouse'
   const isUnitNode = !isWarehouseNode && node.type === 'UNIT'
   const hideSecondary = isWarehouseNode
@@ -59,7 +62,7 @@ export function OrgTreeNode({
   return (
     <Box>
       <Box
-        onClick={() => onSelect(node.id)}
+        onClick={() => onSelect(node)}
         sx={{
           pl: `${level * 16 + 8}px`,
           pr: 1,
@@ -149,6 +152,7 @@ export function OrgTreeNode({
               node={child}
               level={level + 1}
               selectedId={selectedId}
+              selectedKind={selectedKind}
               expandedIds={expandedIds}
               onToggleExpand={onToggleExpand}
               onSelect={onSelect}
@@ -162,3 +166,4 @@ export function OrgTreeNode({
     </Box>
   )
 }
+

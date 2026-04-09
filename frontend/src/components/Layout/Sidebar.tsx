@@ -38,6 +38,7 @@ const ordersSubItems = [
 
 const operationsSubItems = [
   { path: '/operations/registry', label: 'Реестр', icon: <ListIcon /> },
+  { path: '/operations/create', label: 'Сформировать', icon: <CreateIcon /> },
   { path: '/operations/execute', label: 'Провести', icon: <PlayCircleOutlineIcon /> },
 ]
 

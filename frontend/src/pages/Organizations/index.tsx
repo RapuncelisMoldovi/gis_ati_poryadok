@@ -44,6 +44,7 @@ export function Organizations() {
   const [loadError, setLoadError] = useState<string | null>(null)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [selectedId, setSelectedId] = useState('')
+  const [selectedKind, setSelectedKind] = useState<'org' | 'warehouse'>('org')
   const [tab, setTab] = useState<OrganizationsTab>('info')
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set())
 
@@ -79,12 +80,15 @@ export function Organizations() {
     if (loading || orgUnits.length === 0) return
     const ok =
       selectedId &&
-      (orgUnits.some((o) => o.id === selectedId) || warehouses.some((w) => w.id === selectedId))
+      (selectedKind === 'org'
+        ? orgUnits.some((o) => o.id === selectedId)
+        : warehouses.some((w) => w.id === selectedId))
     if (ok) return
     const nid = orgUnits[0].id
     setSelectedId(nid)
+    setSelectedKind('org')
     setExpandedIds(new Set(pathIdsFromRoot(orgUnitsMerged, nid)))
-  }, [loading, orgUnits, warehouses, selectedId, orgUnitsMerged])
+  }, [loading, orgUnits, warehouses, selectedId, selectedKind, orgUnitsMerged])
 
   const filteredOrgUnits = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -108,8 +112,8 @@ export function Organizations() {
   )
 
   const selectedWarehouse = useMemo(
-    () => warehouses.find((item) => item.id === selectedId) ?? null,
-    [selectedId, warehouses],
+    () => (selectedKind === 'warehouse' ? warehouses.find((item) => item.id === selectedId) ?? null : null),
+    [selectedId, selectedKind, warehouses],
   )
 
   const selectedOrgUnit = useMemo(() => {
@@ -157,7 +161,10 @@ export function Organizations() {
     })
   }
 
-  const handleSelectNode = (id: string) => setSelectedId(id)
+  const handleSelectNode = (node: OrgTreeNodeItem) => {
+    setSelectedId(node.id)
+    setSelectedKind(node.nodeKind === 'warehouse' ? 'warehouse' : 'org')
+  }
 
   const closeOrgModal = useCallback(() => {
     setAddModalOpen(false)
@@ -256,6 +263,7 @@ export function Organizations() {
             return n
           })
           setSelectedId(id)
+          setSelectedKind(kind === 'warehouse' ? 'warehouse' : 'org')
           setTab('info')
         })
       }
@@ -326,6 +334,7 @@ export function Organizations() {
             <OrgTree
               tree={treeData}
               selectedId={selectedId}
+              selectedKind={selectedKind}
               expandedIds={expandedIds}
               onToggleExpand={handleToggleExpand}
               onSelect={handleSelectNode}
@@ -389,3 +398,5 @@ export function Organizations() {
     </Box>
   )
 }
+
+

@@ -6,6 +6,7 @@ import { ForgotPassword } from './pages/ForgotPassword'
 import { Dashboard } from './pages/Dashboard'
 import { Assets } from './pages/Assets'
 import { OperationsRegistry } from './pages/OperationsRegistry'
+import { OperationsCreate } from './pages/OperationsCreate'
 import { OperationsExecute } from './pages/OperationsExecute'
 import { OrgUnit } from './pages/OrgUnit'
 import { OrdersRegistry } from './pages/OrdersRegistry'
@@ -41,6 +42,7 @@ function App() {
         <Route path="operations">
           <Route index element={<Navigate to="/operations/registry" replace />} />
           <Route path="registry" element={<OperationsRegistry />} />
+          <Route path="create" element={<OperationsCreate />} />
           <Route path="execute" element={<OperationsExecute />} />
         </Route>
         <Route path="reports">

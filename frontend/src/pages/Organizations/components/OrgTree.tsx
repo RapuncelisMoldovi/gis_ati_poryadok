@@ -5,9 +5,10 @@ import { OrgTreeNode } from './OrgTreeNode'
 interface OrgTreeProps {
   tree: OrgTreeNodeItem[]
   selectedId: string
+  selectedKind: 'org' | 'warehouse'
   expandedIds: Set<string>
   onToggleExpand: (id: string) => void
-  onSelect: (id: string) => void
+  onSelect: (node: OrgTreeNodeItem) => void
   onAddChild: (parentOrgId: string) => void
   onRequestDelete: (node: OrgTreeNodeItem) => void
   onRequestEdit: (node: OrgTreeNodeItem) => void
@@ -16,6 +17,7 @@ interface OrgTreeProps {
 export function OrgTree({
   tree,
   selectedId,
+  selectedKind,
   expandedIds,
   onToggleExpand,
   onSelect,
@@ -48,6 +50,7 @@ export function OrgTree({
             node={node}
             level={0}
             selectedId={selectedId}
+            selectedKind={selectedKind}
             expandedIds={expandedIds}
             onToggleExpand={onToggleExpand}
             onSelect={onSelect}
@@ -60,3 +63,4 @@ export function OrgTree({
     </Box>
   )
 }
+
